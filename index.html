@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BARBER AMRO | Premium Barber</title>
+  <style>
+    :root {
+      --gold: #d6ad55;
+      --gold-border: #aa843b;
+      --black: #090909;
+      --dark: #151515;
+      --panel: #1a1a1a;
+      --white: #f5f5f5;
+      --muted: #bdbdbd;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #101010;
+      border-bottom: 1px solid var(--gold-border);
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    select,
+    input {
+      background: #242424;
+      color: var(--white);
+      border: 1px solid #555;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+
+    header select {
+      padding: 7px 10px;
+      border-color: var(--gold);
+      background: #202020;
+    }
+
+    main {
+      display: block;
+      width: 100%;
+    }
+
+    .hero {
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.82)),
+        url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1") center / cover no-repeat;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 8vw, 72px);
+      color: var(--gold);
+      letter-spacing: 5px;
+    }
+
+    .hero p {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    .gold-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #080808;
+      padding: 13px 25px;
+      border-radius: 5px;
+      font-weight: bold;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      margin-top: 14px;
+      font-size: 15px;
+    }
+
+    .gold-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    section {
+      padding: 60px 6%;
+      overflow: visible;
+    }
+
+    .section-title {
+      color: var(--gold);
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 32px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .service {
+      background: var(--dark);
+      border: 1px solid #4d3c20;
+      padding: 24px;
+      border-radius: 9px;
+      text-align: center;
+    }
+
+    .service h3 {
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .price {
+      color: var(--gold);
+      font-size: 25px;
+      font-weight: bold;
+      margin-top: 12px;
+    }
+
+    .about {
+      background: #111;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 720px;
+      margin: auto;
+      color: #d4d4d4;
+    }
+
+    .booking {
+      background: #101010;
+    }
+
+    form {
+      max-width: 560px;
+      margin: auto;
+      background: var(--panel);
+      border: 1px solid #59451f;
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      color: var(--gold);
+    }
+
+    form input,
+    form select {
+      width: 100%;
+      padding: 13px;
+    }
+
+    form button {
+      width: 100%;
+      margin-top: 22px;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid #59451f;
+      background: #121212;
+      color: var(--gold);
+      font-size: 14px;
+      display: none;
+      white-space: pre-line;
+    }
+
+    .status-msg.show {
+      display: block;
+    }
+
+    .gallery-subtitle {
+      color: var(--gold);
+      font-size: 18px;
+      margin: 24px 0 12px;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .gallery-videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .gallery-videos video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #4d3c20;
+      background: #141414;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .gallery {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #4d3c20;
+      background: #1a1a1a;
+      cursor: pointer;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      pointer-events: none;
+    }
+
+    .lightbox.open {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 88vh;
+      border-radius: 8px;
+      border: 2px solid var(--gold);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      color: var(--gold);
+      font-size: 36px;
+      cursor: pointer;
+      line-height: 1;
+      background: transparent;
+      border: none;
+    }
+
+    .contact {
+      background: #111;
+      text-align: center;
+      overflow: visible;
+    }
+
+    .contact-row {
+      margin: 12px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .contact a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .ltr-value {
+      direction: ltr;
+      unicode-bidi: isolate;
+      white-space: nowrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      border-top: 1px solid #444;
+      font-size: 13px;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="logo">BARBER AMRO</div>
+    <nav>
+      <a href="#home" data-de="Start" data-en="Home">Start</a>
+      <a href="#services" data-de="Preise" data-en="Services">Preise</a>
+      <a href="#booking" data-de="Termin" data-en="Booking">Termin</a>
+      <a href="#gallery" data-de="Galerie" data-en="Gallery">Galerie</a>
+      <a href="#contact" data-de="Kontakt" data-en="Contact">Kontakt</a>
+      <select id="language" aria-label="Language">
+        <option value="de">DE</option>
+        <option value="en">EN</option>
+      </select>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <h1>BARBER AMRO</h1>
+      <p data-de="Premium Haircuts &amp; Beard Grooming" data-en="Premium Haircuts &amp; Beard Grooming">Premium Haircuts &amp; Beard Grooming</p>
+      <p data-de="Nur nach Terminvereinbarung" data-en="Appointments only">Nur nach Terminvereinbarung</p>
+      <a href="#booking" class="gold-btn" data-de="JETZT TERMIN BUCHEN" data-en="BOOK NOW">JETZT TERMIN BUCHEN</a>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title" data-de="Unsere Dienstleistungen" data-en="Our Services">Unsere Dienstleistungen</h2>
+      <div class="services">
+        <div class="service">
+          <h3 data-de="Haarschnitt" data-en="Haircut">Haarschnitt</h3>
+          <p data-de="Professioneller Haarschnitt" data-en="Professional haircut">Professioneller Haarschnitt</p>
+          <div class="price">15€</div>
+        </div>
+        <div class="service">
+          <h3 data-de="Fade Haarschnitt" data-en="Fade Haircut">Fade Haarschnitt</h3>
+          <p data-de="Moderner Fade Style" data-en="Modern fade style">Moderner Fade Style</p>
+          <div class="price">20€</div>
+        </div>
+        <div class="service">
+          <h3 data-de="Bartpflege" data-en="Beard Grooming">Bartpflege</h3>
+          <p data-de="Professionelle Bartpflege" data-en="Professional beard care">Professionelle Bartpflege</p>
+          <div class="price">10€</div>
+        </div>
+        <div class="service">
+          <h3 data-de="Haare &amp; Bart" data-en="Hair &amp; Beard">Haare &amp; Bart</h3>
+          <p data-de="Haarschnitt und Bartpflege" data-en="Haircut and beard grooming">Haarschnitt und Bartpflege</p>
+          <div class="price">25€</div>
+        </div>
+        <div class="service">
+          <h3 data-de="Kinderhaarschnitt" data-en="Kids Haircut">Kinderhaarschnitt</h3>
+          <p data-de="Haarschnitt für Kinder" data-en="Haircut for children">Haarschnitt für Kinder</p>
+          <div class="price">10€</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <h2 class="section-title" data-de="Über uns" data-en="About Us">Über uns</h2>
+      <p data-de="Willkommen bei BARBER AMRO. Wir stehen für moderne Haarschnitte, gepflegte Bärte und professionelle Arbeit. Qualität, Stil und Kundenzufriedenheit stehen bei uns im Mittelpunkt. Wir arbeiten ausschließlich nach Terminvereinbarung."
+         data-en="Welcome to BARBER AMRO. We offer modern haircuts, professional beard grooming and quality service. Style and customer satisfaction are our priorities. Appointments only.">
+        Willkommen bei BARBER AMRO. Wir stehen für moderne Haarschnitte, gepflegte Bärte und professionelle Arbeit. Qualität, Stil und Kundenzufriedenheit stehen bei uns im Mittelpunkt. Wir arbeiten ausschließlich nach Terminvereinbarung.
+      </p>
+    </section>
+
+    <section class="booking" id="booking">
+      <h2 class="section-title" data-de="Termin buchen" data-en="Book an Appointment">Termin buchen</h2>
+      <form id="bookingForm">
+        <label for="customer" data-de="Name" data-en="Name">Name</label>
+        <input id="customer" type="text" required placeholder="Dein Name" data-placeholder-de="Dein Name" data-placeholder-en="Your Name">
+
+        <label for="email" data-de="E-Mail" data-en="Email">E-Mail</label>
+        <input id="email" type="email" required placeholder="Deine E-Mail" data-placeholder-de="Deine E-Mail" data-placeholder-en="Your Email">
+
+        <label for="phone" data-de="Telefon" data-en="Phone">Telefon</label>
+        <input id="phone" type="tel" required placeholder="Telefonnummer" data-placeholder-de="Telefonnummer" data-placeholder-en="Phone number">
+
+        <label for="service" data-de="Dienstleistung" data-en="Service">Dienstleistung</label>
+        <select id="service" required>
+          <option value="Haarschnitt - 15€" data-de="Haarschnitt - 15€" data-en="Haircut - 15€">Haarschnitt - 15€</option>
+          <option value="Fade Haarschnitt - 20€" data-de="Fade Haarschnitt - 20€" data-en="Fade Haircut - 20€">Fade Haarschnitt - 20€</option>
+          <option value="Bartpflege - 10€" data-de="Bartpflege - 10€" data-en="Beard Grooming - 10€">Bartpflege - 10€</option>
+          <option value="Haare &amp; Bart - 25€" data-de="Haare &amp; Bart - 25€" data-en="Hair &amp; Beard - 25€">Haare &amp; Bart - 25€</option>
+          <option value="Kinderhaarschnitt - 10€" data-de="Kinderhaarschnitt - 10€" data-en="Kids Haircut - 10€">Kinderhaarschnitt - 10€</option>
+        </select>
+
+        <label for="date" data-de="Datum" data-en="Date">Datum</label>
+        <input id="date" type="date" required>
+
+        <label for="time" data-de="Uhrzeit" data-en="Time">Uhrzeit</label>
+        <select id="time" required>
+          <option value="" data-de="Uhrzeit auswählen" data-en="Select time">Uhrzeit auswählen</option>
+        </select>
+
+        <label for="payment" data-de="Zahlungsmethode" data-en="Payment Method">Zahlungsmethode</label>
+        <select id="payment">
+          <option value="PayPal" data-de="PayPal / Online-Zahlung" data-en="PayPal / Online Payment">PayPal / Online-Zahlung</option>
+          <option value="Visa / Mastercard" data-de="Visa / Mastercard" data-en="Visa / Mastercard">Visa / Mastercard</option>
+          <option value="Barzahlung im Salon" data-de="Barzahlung im Salon" data-en="Cash at Salon">Barzahlung im Salon</option>
+        </select>
+
+        <button id="submitBtn" class="gold-btn" type="submit" data-de="TERMINANFRAGE SENDEN" data-en="SEND BOOKING REQUEST">TERMINANFRAGE SENDEN</button>
+        <p class="note" data-de="Die Buchung wird erst nach persönlicher Bestätigung verbindlich." data-en="The booking only becomes binding after personal confirmation.">Die Buchung wird erst nach persönlicher Bestätigung verbindlich.</p>
+        <div id="statusMsg" class="status-msg"></div>
+      </form>
+    </section>
+
+    <section id="gallery">
+      <h2 class="section-title" data-de="Galerie – Unsere Arbeiten" data-en="Gallery – Our Work">Galerie – Unsere Arbeiten</h2>
+
+      <h3 class="gallery-subtitle" data-de="Videos" data-en="Videos">Videos</h3>
+      <div class="gallery-videos">
+        <video class="gallery-video" src="videos/video1.mp4" muted loop playsinline controls preload="none"></video>
+        <video class="gallery-video" src="videos/video2.mp4" muted loop playsinline controls preload="none"></video>
+      </div>
+
+      <h3 class="gallery-subtitle" data-de="Unsere Fotos" data-en="Our Photos">Unsere Fotos</h3>
+      <div class="gallery" id="galleryGrid"></div>
+    </section>
+
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+      <img id="lightboxImg" src="" alt="">
+    </div>
+
+    <section class="contact" id="contact">
+      <h2 class="section-title" data-de="Kontakt" data-en="Contact">Kontakt</h2>
+      <div class="contact-row"><span>📍</span><span class="ltr-value">Heinrich-Heine-Straße 13, 38440 Wolfsburg, Germany</span></div>
+      <div class="contact-row"><span>📞</span><a class="ltr-value" href="tel:+4915565577465">+49 15565 577465</a></div>
+      <div class="contact-row"><span>💬</span><a href="https://wa.me/4915565577465" target="_blank" rel="noopener">WhatsApp</a></div>
+      <div class="contact-row"><span>✉️</span><a class="ltr-value" href="mailto:amrokhelif@gmail.com">amrokhelif@gmail.com</a></div>
+      <div class="contact-row" data-de="Nur nach Terminvereinbarung" data-en="Appointments only">Nur nach Terminvereinbarung</div>
+    </section>
+  </main>
+
+  <footer>© 2026 BARBER AMRO – All Rights Reserved</footer>
+
+  <script>
+    const EMAILJS_CONFIG = {
+      enabled: true,
+      publicKey: "LkDpgbCRNaa17tYbY",
+      serviceId: "service_tis4s95",
+      ownerTemplateId: "template_n6lv137",
+      customerTemplateId: "template_m7hr6z5",
+      ownerEmail: "amrokhelif@gmail.com",
+      openWhatsAppAfterSubmit: true
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (EMAILJS_CONFIG.enabled && typeof window.emailjs !== "undefined") {
+        try {
+          window.emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+        } catch (_) {}
+      }
+
+      const galleryGrid = document.getElementById("galleryGrid");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      const lightboxClose = document.getElementById("lightboxClose");
+
+      for (let i = 1; i <= 12; i++) {
+        const img = document.createElement("img");
+        const src = `images/haircut${i}.jpg`;
+        const alt = `Haircut ${i}`;
+        img.src = src;
+        img.alt = alt;
+        img.loading = "lazy";
+        img.addEventListener("click", () => {
+          lightboxImg.src = src;
+          lightboxImg.alt = alt;
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
+        });
+        galleryGrid.appendChild(img);
+      }
+
+      const hideLightbox = () => {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+      };
+
+      lightboxClose.addEventListener("click", hideLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) hideLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") hideLightbox();
+      });
+
+      const langSelect = document.getElementById("language");
+      langSelect.addEventListener("change", () => {
+        const lang = langSelect.value;
+        document.querySelectorAll("[data-de]").forEach((el) => {
+          const val = el.getAttribute("data-" + lang);
+          if (val !== null) el.textContent = val;
+        });
+        document.querySelectorAll("[data-placeholder-de]").forEach((inp) => {
+          const ph = inp.getAttribute("data-placeholder-" + lang);
+          if (ph !== null) inp.placeholder = ph;
+        });
+        document.documentElement.lang = lang;
+      });
+
+      const timeSelect = document.getElementById("time");
+      for (let h = 9; h <= 21; h++) {
+        const opt = document.createElement("option");
+        opt.value = String(h).padStart(2, "0") + ":00";
+        opt.textContent = opt.value;
+        timeSelect.appendChild(opt);
+      }
+
+      document.getElementById("date").min = new Date().toISOString().split("T")[0];
+
+      const bookingForm = document.getElementById("bookingForm");
+      bookingForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById("submitBtn");
+        const statusMsg = document.getElementById("statusMsg");
+        const orderId = "BA-" + Date.now().toString().slice(-6);
+
+        const payload = {
+          order_id: orderId,
+          name: document.getElementById("customer").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          to_email: document.getElementById("email").value.trim(),
+          owner_email: EMAILJS_CONFIG.ownerEmail,
+          phone: document.getElementById("phone").value.trim(),
+          service: document.getElementById("service").value,
+          date: document.getElementById("date").value,
+          time: document.getElementById("time").value,
+          payment: document.getElementById("payment").value
+        };
+
+        try {
+          const archive = JSON.parse(localStorage.getItem("barber_amro_bookings") || "[]");
+          archive.push({ ...payload, createdAt: new Date().toISOString() });
+          localStorage.setItem("barber_amro_bookings", JSON.stringify(archive));
+        } catch (_) {}
+
+        submitBtn.disabled = true;
+        let emailNote = "E-Mail (EmailJS) noch nicht aktiviert – lokale Bestätigung erstellt.";
+
+        if (EMAILJS_CONFIG.enabled && typeof window.emailjs !== "undefined") {
+          const results = await Promise.allSettled([
+            window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.ownerTemplateId, payload),
+            window.emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.customerTemplateId, payload)
+          ]);
+
+          const ownerOk = results[0].status === "fulfilled";
+          const customerOk = results[1].status === "fulfilled";
+
+          if (ownerOk && customerOk) {
+            emailNote = "E-Mail-Bestätigung an Salon und Kunde gesendet.";
+          } else if (ownerOk) {
+            emailNote = "Salon-E-Mail gesendet, Kunden-Bestätigung fehlgeschlagen.";
+          } else if (customerOk) {
+            emailNote = "Kunden-Bestätigung gesendet, Salon-E-Mail fehlgeschlagen.";
+          } else {
+            emailNote = "E-Mail-Versand fehlgeschlagen – bitte EmailJS-Vorlagen prüfen.";
+          }
+        }
+
+        statusMsg.textContent =
+          `Bestellnummer: #${payload.order_id}\n` +
+          `Termin: ${payload.date} um ${payload.time} Uhr\n` +
+          emailNote;
+        statusMsg.classList.add("show");
+
+        if (EMAILJS_CONFIG.openWhatsAppAfterSubmit) {
+          const msg =
+            "Hallo BARBER AMRO! Ich möchte einen Termin anfragen.\n\n" +
+            `Bestellnummer: #${payload.order_id}\nName: ${payload.name}\nE-Mail: ${payload.email}\n` +
+            `Telefon: ${payload.phone}\nService: ${payload.service}\nDatum: ${payload.date}\n` +
+            `Uhrzeit: ${payload.time}\nZahlung: ${payload.payment}`;
+          window.open("https://wa.me/4915565577465?text=" + encodeURIComponent(msg), "_blank");
+        }
+
+        submitBtn.disabled = false;
+      });
+    });
+  </script>
+</body>
+</html>
